@@ -11,7 +11,17 @@ _DKLEN = 64
 
 
 def is_password_hash(value: str) -> bool:
-    return value.startswith(_PREFIX)
+    if not value.startswith(_PREFIX):
+        return False
+    try:
+        prefix, salt_hex, digest_hex = value.split("$", 2)
+        return (
+            prefix == "scrypt"
+            and len(bytes.fromhex(salt_hex)) == 16
+            and len(bytes.fromhex(digest_hex)) == _DKLEN
+        )
+    except (ValueError, TypeError):
+        return False
 
 
 def hash_password(password: str) -> str:
