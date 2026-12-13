@@ -11,11 +11,15 @@ on:
 jobs:
   python:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: sqlite:///./ci-test.db
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install SQLAlchemy
+        run: python -m pip install 'SQLAlchemy>=2.0,<3'
       - name: Compile Python sources
         run: python -m compileall -q app.py model controller view test
       - name: Run password security tests
