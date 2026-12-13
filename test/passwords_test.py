@@ -17,6 +17,7 @@ class PasswordHashTests(unittest.TestCase):
         self.assertFalse(verify_password("WrongPass123", "LegacyPass123"))
 
     def test_malformed_hash_fails_closed(self):
+        self.assertFalse(is_password_hash("scrypt$broken"))
         self.assertFalse(verify_password("anything", "scrypt$broken"))
 
 
