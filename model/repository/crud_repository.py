@@ -1,12 +1,5 @@
 # model/repository/crud_repository.py
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-
-
-engine = create_engine("mysql+pymysql://root:root123@localhost:3306/mft")
-
-Session = sessionmaker(bind=engine)
-session = Session()
+from model.database import session
 
 
 class CrudRepository:
@@ -43,3 +36,12 @@ class CrudRepository:
     def find_by(self, find_statement):
         entity_list = session.query(self.class_name).filter(find_statement).all()
         return [entity.to_tuple() for entity in entity_list]
+
+    def find_entity_by(self, find_statement):
+        return session.query(self.class_name).filter(find_statement).first()
+
+    def commit_entity(self, entity):
+        session.add(entity)
+        session.commit()
+        session.refresh(entity)
+        return entity.to_tuple()

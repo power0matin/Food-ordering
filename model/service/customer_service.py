@@ -1,5 +1,6 @@
-from model.entity import Customer, and_
+from model.entity import Customer
 from model.repository import CrudRepository
+from model.tools.passwords import is_password_hash, verify_password
 
 
 class CustomerService:
@@ -31,4 +32,10 @@ class CustomerService:
 
     @classmethod
     def find_by_username_and_password(cls, username, password):
-        return cls.repo.find_by(and_(Customer.password == password, Customer.username == username))
+        customer = cls.repo.find_entity_by(Customer.username == username)
+        if not customer or not verify_password(password, customer.password):
+            return []
+        if not is_password_hash(customer.password):
+            customer.password = password
+            cls.repo.commit_entity(customer)
+        return [customer.to_tuple()]

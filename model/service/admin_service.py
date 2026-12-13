@@ -1,5 +1,6 @@
-from model.entity import Admin, and_
+from model.entity import Admin
 from model.repository import CrudRepository
+from model.tools.passwords import is_password_hash, verify_password
 
 
 class AdminService:
@@ -35,7 +36,13 @@ class AdminService:
 
     @classmethod
     def find_by_username_password(cls, username, password):
-        return cls.repo.find_by(and_(Admin.username == username, Admin.password == password))
+        admin = cls.repo.find_entity_by(Admin.username == username)
+        if not admin or not verify_password(password, admin.password):
+            return []
+        if not is_password_hash(admin.password):
+            admin.password = password
+            cls.repo.commit_entity(admin)
+        return [admin.to_tuple()]
 
     @classmethod
     def find_by_access_level(cls, access_level):

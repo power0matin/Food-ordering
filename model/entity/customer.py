@@ -3,6 +3,7 @@
 
 from model.entity import *
 from model.tools.validation import pattern_validator
+from model.tools.passwords import hash_password
 
 
 class Customer(Base):
@@ -14,7 +15,7 @@ class Customer(Base):
     _email = Column("email", String(50), nullable=False)
     _phone = Column("phone", String(11))
     _username = Column("username", String(20), nullable=False)
-    _password = Column("password", String(20), nullable=False)
+    _password = Column("password", String(255), nullable=False)
 
     def __init__(self, id, name, family, email, phone, username, password):
         self.id = id
@@ -92,4 +93,4 @@ class Customer(Base):
     @password.setter
     @pattern_validator(r"^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$", "Invalid Password!")
     def password(self, password):
-        self._password = password
+        self._password = hash_password(password)
