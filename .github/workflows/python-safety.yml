@@ -23,4 +23,4 @@ jobs:
       - name: Compile Python sources
         run: python -m compileall -q app.py model controller view test
       - name: Run password security tests
-        run: python test/passwords_test.py -v
+        run: PYTHONPATH=. python test/passwords_test.py -v
