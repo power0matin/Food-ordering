@@ -1,5 +1,6 @@
 from model.entity import *
 from model.tools.validation import pattern_validator
+from model.tools.passwords import hash_password
 from sqlalchemy import Column, Integer, String
 
 
@@ -10,7 +11,7 @@ class Admin(Base):
     _name = Column("name", String(50), nullable=False)
     _family = Column("family", String(50), nullable=False)
     _username = Column("username", String(30), nullable=False)
-    _password = Column("password", String(40), nullable=False)
+    _password = Column("password", String(255), nullable=False)
     _access_level = Column("access_level", String(20), nullable=False)
 
     def __init__(self, id, name, family, username, password, access_level):
@@ -55,7 +56,7 @@ class Admin(Base):
     @password.setter
     @pattern_validator(r"^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$", "Invalid password")
     def password(self, password):
-        self._password = password
+        self._password = hash_password(password)
 
     @property
     def access_level(self):
