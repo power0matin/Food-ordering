@@ -117,7 +117,7 @@
 
 ## Database and credential safety
 
-The application no longer drops or recreates the database at startup. Create the MySQL database and a least-privilege application user first, then set `DATABASE_URL` (see `.env.example`). Do not use the MySQL root account for the application.
+The application no longer drops or recreates the database at startup. Create the MySQL database and a least-privilege application user first, then set `DATABASE_URL` (see `.env.example`). If you use the example file from a POSIX shell, load it with `set -a; . ./.env; set +a`. Do not use the MySQL root account for the application.
 
 For an existing database, back it up and apply `migrations/2026-12-13-widen-password-columns.sql` before running the updated application. The migration only widens the two password columns. Existing plaintext password rows remain verifiable for a one-time compatibility period and are upgraded to salted scrypt hashes after a successful password check. New passwords are hashed immediately. Password values are redacted from model tuples and representations.
 
