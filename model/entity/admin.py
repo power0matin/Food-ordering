@@ -68,4 +68,4 @@ class Admin(Base):
         self._access_level = access_level
 
     def to_tuple(self):
-        return self.id, self.name, self.family, self.username, self.password, self.access_level
+        return self.id, self.name, self.family, self.username, None, self.access_level
