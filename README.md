@@ -18,6 +18,10 @@
 این پروژه یک **سیستم سفارش غذا** است که به کاربران امکان می‌دهد غذا و نوشیدنی‌های مختلف را سفارش دهند.
 این سیستم شامل بخش‌های مدیریت مشتریان، غذاها، نوشیدنی‌ها، سفارشات، پرداخت‌ها و میزها می‌باشد.
 
+<p align="center">
+  <a href="https://matinshahabadi.ir/projects/food-ordering/"><img src="https://img.shields.io/badge/Portfolio-View%20project-0EA5E9?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="View project on Matin Shahabadi's portfolio"></a>
+</p>
+
 ## 🧭 ساختار پروژه
 
 پروژه به چند بخش اصلی تقسیم شده است:
